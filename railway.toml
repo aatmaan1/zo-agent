@@ -1,0 +1,11 @@
+# Railway Deployment Configuration
+[build]
+cmd = "pip install -r requirements.txt"
+
+[deploy]
+startCommand = "python app.py"
+restartPolicyType = "ON_FAILURE"
+
+[env]
+PORT = "3000"
+PYTHON_VERSION = "3.11"

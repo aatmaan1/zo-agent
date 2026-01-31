@@ -1,0 +1,104 @@
+{
+  "display_information": {
+    "name": "Zo Agent",
+    "description": "Silent monitoring bot that indexes conversations and responds intelligently when @mentioned",
+    "background_color": "#2c2d30",
+    "long_description": "Zo Agent is your workspace memory. It silently monitors all public channels, indexes every message and file, and uses AI to provide intelligent responses when @mentioned. Features include: smart search across all conversations, daily summary reports, priority keyword alerts, file analysis, and sentiment tracking."
+  },
+  "features": {
+    "app_home": {
+      "home_tab_enabled": true,
+      "messages_tab_enabled": true,
+      "messages_tab_read_only_enabled": false
+    },
+    "bot_user": {
+      "display_name": "Zo Agent",
+      "always_online": true
+    },
+    "shortcuts": [
+      {
+        "name": "Search Memory",
+        "type": "global",
+        "callback_id": "search_memory",
+        "description": "Search across all indexed conversations"
+      },
+      {
+        "name": "Generate Report",
+        "type": "message",
+        "callback_id": "generate_report",
+        "description": "Create a summary report for this channel"
+      }
+    ],
+    "slash_commands": [
+      {
+        "command": "/zo-search",
+        "url": "https://your-app-url.com/slack/events",
+        "description": "Search across all indexed conversations",
+        "usage_hint": "[your search query]",
+        "should_escape": false
+      },
+      {
+        "command": "/zo-report",
+        "url": "https://your-app-url.com/slack/events",
+        "description": "Generate a summary report",
+        "usage_hint": "[daily|weekly|channel]",
+        "should_escape": false
+      },
+      {
+        "command": "/zo-status",
+        "url": "https://your-app-url.com/slack/events",
+        "description": "Check Zo Agent status and health",
+        "should_escape": false
+      }
+    ]
+  },
+  "oauth_config": {
+    "redirect_urls": [
+      "https://your-app-url.com/slack/oauth_redirect"
+    ],
+    "scopes": {
+      "bot": [
+        "app_mentions:read",
+        "channels:history",
+        "channels:join",
+        "channels:read",
+        "chat:write",
+        "files:read",
+        "groups:history",
+        "groups:read",
+        "im:history",
+        "im:read",
+        "im:write",
+        "mpim:history",
+        "mpim:read",
+        "mpim:write",
+        "reactions:read",
+        "users:read",
+        "users:read.email"
+      ],
+      "user": []
+    }
+  },
+  "settings": {
+    "event_subscriptions": {
+      "request_url": "https://your-app-url.com/slack/events",
+      "bot_events": [
+        "app_mention",
+        "message.channels",
+        "message.groups",
+        "message.im",
+        "message.mpim",
+        "file_shared",
+        "reaction_added",
+        "reaction_removed"
+      ]
+    },
+    "interactivity": {
+      "is_enabled": true,
+      "request_url": "https://your-app-url.com/slack/events"
+    },
+    "org_deploy_enabled": false,
+    "socket_mode_enabled": true,
+    "token_rotation_enabled": false
+  }
+}
